@@ -1,0 +1,157 @@
+/* admin/src/pages/Order/Orders.css */
+
+.admin-orders-page {
+    flex: 1; /* Allows it to take available space in app-content */
+    padding: 30px;
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f9fa;
+    min-height: calc(100vh - 100px); /* Adjust based on your Navbar/Sidebar height */
+}
+
+.admin-orders-page h2 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 40px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.loading-message,
+.error-message,
+.no-orders-message {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #555;
+    margin-top: 50px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.error-message {
+    color: #dc3545;
+}
+
+.orders-table-container {
+    overflow-x: auto; /* Allows horizontal scrolling on small screens */
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+}
+
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px; /* Ensure table doesn't get too squished */
+}
+
+.orders-table th,
+.orders-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.orders-table th {
+    background-color: #f2f2f2;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    color: #555;
+}
+
+.orders-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.orders-table tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+.order-items-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.order-items-list li {
+    margin-bottom: 3px;
+    color: #666;
+}
+
+.order-items-list li:last-child {
+    margin-bottom: 0;
+}
+
+/* Status Badges (re-using colors from MyOrders.css for consistency) */
+.payment-status-badge,
+.delivery-status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: rgb(15, 14, 14);
+    display: inline-block;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Payment Status Colors */
+.payment-status-badge.completed-ocr-verified { background-color: #2ecc71; } /* Emerald Green */
+.payment-status-badge.awaiting-screenshot-review-user-matched-ocr-failed-no-match { background-color: #f39c12; color: #fff; } /* Darker Orange-Yellow */
+.payment-status-badge.failed { background-color: #c0392b; } /* Darker Red */
+.payment-status-badge.pending { background-color: #7f8c8d; } /* Darker Grey */
+
+
+/* Delivery Status Colors */
+.delivery-status-badge.pending { background-color: #7f8c8d; }
+.delivery-status-badge.food-processing { background-color: #2980b9; } /* Deeper Blue */
+.delivery-status-badge.out-for-delivery { background-color: #d35400; } /* Stronger Orange */
+.delivery-status-badge.delivered { background-color: #2ecc71; }
+.delivery-status-badge.cancelled { background-color: #c0392b; }
+
+
+.status-dropdown {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    background-color: #fff;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.status-dropdown:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .admin-orders-page {
+        padding: 20px;
+    }
+    .admin-orders-page h2 {
+        font-size: 2rem;
+        margin-bottom: 30px;
+    }
+    .orders-table {
+        min-width: 600px; /* Allow some shrinking */
+    }
+    .orders-table th,
+    .orders-table td {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+    .status-dropdown {
+        padding: 6px 10px;
+        font-size: 0.85rem;
+    }
+}
