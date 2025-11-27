@@ -16,6 +16,7 @@ Backend:
 - Bcrypt – Password Security
 
 Features: 
+
 ✔ User Login & Signup  
 ✔ Food Categories & Dynamic Menu  
 ✔ Add to Cart & Cart Management  
